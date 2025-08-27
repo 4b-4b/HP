@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXIO - Luxury Digital Atelier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@100;200;300;400;500&family=Noto+Sans+JP:wght@100;200;300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        /* Mobile devices - show normal cursor */
+        @media (max-width: 768px), (hover: none) {
+            * {
+                cursor: auto;
+            }
+            
+            .luxury-cursor {
+                display: none;
+            }
+        }
+
+        :root {
+            --luxury-gold: #d4a574;
+            --luxury-gold-light: #e8c8a0;
+            --luxury-black: #0a0908;
+            --luxury-cream: #faf7f2;
+            --luxury-gray: #7d7c78;
+            --luxury-white: #ffffff;
+            --luxury-beige: #f5f0e8;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 200;
+            background: var(--luxury-cream);
+            color: var(--luxury-black);
+            overflow-x: hidden;
+            letter-spacing: 0.08em;
+        }
+
+        /* Ultra Light Cursor */
+        .luxury-cursor {
+            width: 8px;
+            height: 8px;
+            position: fixed;
+            background: var(--luxury-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--luxury-black);
+            z-index: 10002;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .preloader.fade {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            width: 120px;
+            height: auto;
+            opacity: 0;
+            animation: luxuryFadeIn 1.5s ease forwards;
+        }
+
+        .preloader-text {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.4em;
+            color: var(--luxury-gold);
+            margin-top: 2rem;
+            opacity: 0;
+            animation: luxuryFadeIn 1.5s ease 0.5s forwards;
+        }
+
+        @keyframes luxuryFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 2rem 3rem;
+            mix-blend-mode: difference;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            height: 35px;
+            width: auto;
+            filter: invert(1);
+            opacity: 0;
+            animation: slideDown 1s ease 1.8s forwards;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            opacity: 0;
+            animation: slideDown 1s ease 2s forwards;
+        }
+
+        .nav-link {
+            color: var(--luxury-white);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            font-weight: 400;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 0.5px;
+            background: var(--luxury-gold);
+            transition: width 0.5s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, var(--luxury-black) 0%, var(--luxury-black) 60%, var(--luxury-cream) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(212, 165, 116, 0.03) 50%, transparent 100%);
+            animation: luxuryRotate 30s linear infinite;
+        }
+
+        @keyframes luxuryRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            color: var(--luxury-gold);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: luxuryFadeUp 1.2s ease 2.2s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(3rem, 7vw, 7rem);
+            font-weight: 500;
+            color: var(--luxury-white);
+            line-height: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-title-line:nth-child(1) {
+            animation: luxuryReveal 1s ease 2.4s forwards;
+        }
+
+        .hero-title-line:nth-child(2) {
+            animation: luxuryReveal 1s ease 2.6s forwards;
+            font-style: italic;
+            color: var(--luxury-gold-light);
+        }
+
+        @keyframes luxuryReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes luxuryFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-description {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 200;
+            font-size: 1rem;
+            line-height: 2;
+            color: var(--luxury-white);
+            margin: 3rem auto;
+            max-width: 600px;
+            opacity: 0;
+            animation: luxuryFadeUp 1.2s ease 2.8s forwards;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            font-weight: 400;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            animation: luxuryFadeUp 1.2s ease 3s forwards;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--luxury-gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .hero-cta:hover {
+            color: var(--luxury-black);
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        /* Hand-drawn Floral Elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.15;
+            animation: floralFloat 30s ease-in-out infinite;
+            stroke: var(--luxury-gold);
+            fill: none;
+            stroke-width: 1.5;
+            top: 60%;
+            left: 70%;
+            transform: translate(-50%, -50%);
+            width: 650px;
+            height: 650px;
+        }
+        
+        @keyframes floralFloat {
+            0%, 100% { 
+                opacity: 0.12;
+                transform: translate(-50%, -50%) translateY(0px) rotate(-2deg) scale(1);
+            }
+            25% { 
+                opacity: 0.18;
+                transform: translate(-50%, -50%) translateY(-15px) rotate(1deg) scale(1.05);
+            }
+            50% { 
+                opacity: 0.15;
+                transform: translate(-50%, -50%) translateY(8px) rotate(-1deg) scale(0.98);
+            }
+            75% { 
+                opacity: 0.16;
+                transform: translate(-50%, -50%) translateY(-5px) rotate(2deg) scale(1.02);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: luxuryFadeIn 1s ease 3.2s forwards;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--luxury-gold) 0%, transparent 100%);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: var(--luxury-gold);
+            animation: scrollDown 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(60px);
+                opacity: 0;
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 10rem 5rem;
+            background: var(--luxury-cream);
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-content {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .about-content.reveal {
+            animation: slideInLeft 1s ease forwards;
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            color: var(--luxury-gold);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .section-title {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            color: var(--luxury-black);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        .section-title span {
+            font-style: italic;
+            color: var(--luxury-gold);
+        }
+
+        .section-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--luxury-gray);
+            margin-bottom: 2rem;
+        }
+
+        .about-image {
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .about-image.reveal {
+            animation: slideInRight 1s ease forwards;
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-image-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .about-image-bg {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-gold-light) 100%);
+            position: relative;
+        }
+
+        .about-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: auto;
+            opacity: 0.1;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Services */
+        .services {
+            padding: 10rem 5rem;
+            background: var(--luxury-white);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .service-card {
+            padding: 3rem;
+            text-align: center;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.reveal {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            border-color: var(--luxury-gold);
+            transform: translateY(-10px);
+        }
+
+        .service-number {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 3rem;
+            color: var(--luxury-gold);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 1.5rem;
+            color: var(--luxury-black);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .service-description {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 200;
+            color: var(--luxury-gray);
+            line-height: 1.8;
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 10rem 5rem;
+            background: var(--luxury-black);
+            color: var(--luxury-white);
+            text-align: center;
+        }
+
+        .contact-title {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-title.reveal {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .contact-subtitle {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.2rem;
+            color: var(--luxury-gold);
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-subtitle.reveal {
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1.2rem 4rem;
+            border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            font-weight: 400;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-button.reveal {
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--luxury-gold);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .contact-button:hover {
+            color: var(--luxury-black);
+        }
+
+        .contact-button:hover::before {
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5rem;
+            background: var(--luxury-black);
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--luxury-gold);
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .about-container,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <img src="NEXIOロゴ　-Photoroom.svg" alt="NEXIO" class="preloader-logo">
+        <div class="preloader-text">LOADING EXCELLENCE</div>
+    </div>
+
+    <!-- Ultra Light Cursor -->
+    <div class="luxury-cursor" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <img src="NEXIOロゴ　-Photoroom.svg" alt="NEXIO" class="nav-logo">
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">ABOUT</a></li>
+                <li><a href="#services" class="nav-link">SERVICES</a></li>
+                <li><a href="#contact" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Complete tulip elements from チューリップ.svg -->
+        <svg class="floating-element" width="120" height="120" viewBox="0 0 736 736">
+            <path d="m 355.2,583.8 c -1.83723,-1.83723 -1.43647,-12.26795 0.89697,-23.34525 2.57623,-12.22987 7.56442,-25.5133 13.32673,-35.48877 4.99662,-8.64993 4.73971,-6.41932 6.61859,-57.46598 0.54658,-14.85 1.46387,-32.99444 2.03841,-40.32097 l 1.04461,-13.32098 -3.59698,-12.32804 C 368.96485,379.0348 358.84936,351 357.29615,351 c -0.28446,0 -3.92453,1.68399 -8.08904,3.7422 -6.86818,3.39444 -8.2751,3.72989 -15.13947,3.60967 C 313.25433,357.98734 299.18402,346.10344 281.55587,314 c -7.18829,-13.09093 -12.43691,-20.00827 -18.63216,-24.556 -6.83082,-5.01428 -7.71074,-9.74388 -2.06341,-11.09089 3.92061,-0.93515 4.24375,-1.29017 3.10722,-3.4138 C 261.81881,270.92441 266.9781,267 274.40508,267 c 2.73341,0 3.3686,-0.57063 5.28736,-4.75 2.73091,-5.9484 6.82601,-8.50079 14.19027,-8.84453 l 5.50245,-0.25683 1.64558,-7.00285 c 4.58207,-19.49919 12.73347,-18.25931 31.91337,4.85421 20.86748,25.1472 26.73859,34.03984 34.01202,51.51613 8.5353,20.50824 7.70887,30.66024 -3.37361,41.44208 -2.52039,2.45201 -4.58252,4.94067 -4.58252,5.53036 0,0.58968 1.51127,4.65849 3.35837,9.04179 3.21286,7.62435 12.02168,33.52744 14.92715,43.89455 0.75913,2.70871 1.67255,4.45195 2.02981,3.87389 0.35727,-0.57807 1.33597,-16.74428 2.17489,-35.92492 0.83893,-19.18063 1.97183,-44.6322 2.51755,-56.55903 C 384.5535,301.88801 385,289.66506 385,286.65274 v -5.47694 l -3.93717,-0.66518 c -7.57485,-1.27977 -21.76014,-11.30342 -27.21362,-19.22978 -6.36205,-9.24694 -7.07396,-12.6118 -7.78175,-36.78084 -0.61185,-20.89305 -0.7893,-22.40257 -3.5268,-30.00088 -3.38086,-9.38408 -3.06362,-12.62565 1.4173,-14.48171 2.56371,-1.06192 3.44424,-0.96662 6.25932,0.67748 1.80176,1.05228 4.33325,3.46391 5.62553,5.35918 l 2.34961,3.44593 -0.71013,-12.63979 c -1.07291,-19.09689 0.87103,-22.76675 10.29696,-19.43903 4.92426,1.73845 14.83998,8.076 16.06745,10.26937 0.69989,1.25063 1.46521,1.29628 4.83012,0.28813 3.37004,-1.00969 4.49546,-0.94095 7.16082,0.43736 1.7393,0.89943 3.16925,1.96126 3.17767,2.35964 0.008,0.39838 0.40531,1.33994 0.88197,2.09235 0.69965,1.10442 1.2748,0.95989 2.98469,-0.75 4.64391,-4.64391 8.11803,-1.1962 8.11803,8.05631 0,3.68731 0.87155,6.8506 3.1787,11.53709 2.82988,5.74831 3.2274,7.63884 3.62249,17.22806 0.69342,16.8298 -3.21591,36.09274 -9.55071,47.06051 -3.22947,5.59135 -7.46723,10.99993 -8.61876,10.99997 -1.68932,6e-5 2.20749,-35.51752 6.86714,-62.59065 C 407.87449,196.41677 409,188.81781 409,187.52274 409,183.36727 398.86088,177 392.24379,177 c -1.93235,0 -2.31283,0.37411 -1.77977,1.75 1.35062,3.4861 1.79296,10.97314 0.68863,11.65566 -1.4412,0.89071 -6.74035,-1.88885 -7.53147,-3.95046 -1.22294,-3.18694 -0.58658,-7.4898 1.40174,-9.47812 1.65613,-1.65613 1.81977,-2.4025 0.90252,-4.11639 -1.07643,-2.01133 -1.31577,-1.90251 -6.09909,2.77291 -5.70309,5.57445 -12.42852,18.42122 -15.90407,30.37959 l -2.1836,7.51318 5.17338,14.98682 c 8.91493,25.82576 9.63267,28.39937 8.44575,30.2842 -2.00071,3.17711 -4.41189,2.52796 -9.24851,-2.48994 -6.87234,-7.12994 -8.59578,-13.29813 -7.58965,-27.16332 2.06201,-28.41592 -0.51301,-42.47664 -8.61145,-47.02218 -3.29156,-1.8475 -7.49274,-0.81867 -8.23414,2.01646 -0.31072,1.18816 0.73297,6.06687 2.31929,10.84157 2.57635,7.75462 2.90751,10.22045 3.10239,23.10065 0.406,26.834 1.88417,34.2483 8.67124,43.49362 5.29711,7.21571 19.36037,16.60393 26.35682,17.59504 1.91294,0.27098 2.43041,-0.2111 2.86521,-2.66929 0.74139,-4.19154 4.88855,-4.24246 6.88141,-0.0845 1.25672,2.62207 1.21368,3.04983 -0.42766,4.25 C 390.439,281.39948 388.87428,282 387.96561,282 c -1.46147,0 -1.72979,2.39458 -2.32508,20.75 -1.01381,31.26031 -3.63322,88.43971 -4.56959,99.75 -0.75755,9.15036 -0.59112,10.97708 1.95882,21.5 1.53269,6.325 3.36575,14.9875 4.07347,19.25 0.70773,4.2625 1.59894,7.75 1.98048,7.75 0.38154,0 1.0049,-1.6875 1.38525,-3.75 1.37029,-7.43056 8.85747,-28.93783 13.18024,-37.86083 10.99275,-22.69109 18.18864,-30.30941 51.79669,-54.83732 10.71408,-7.81938 17.63026,-13.6742 21.07964,-17.84476 7.49993,-9.06795 12.41044,-14.03417 17.37451,-17.5716 4.23199,-3.01574 8.09996,-4.09334 8.09996,-2.25662 0,1.12718 -11.27994,11.77016 -21.86764,20.63281 -13.23838,11.08145 -21.62846,27.2757 -38.59169,74.48832 -13.30646,37.03497 -21.31773,50.74642 -49.19992,84.2066 -17.4225,20.90797 -17.06381,20.25631 -18.90409,34.34449 -2.42911,18.59599 -6.12523,39.4547 -7.96536,44.95181 -2.65191,7.92217 -7.07405,11.49435 -10.2713,8.2971 z m 5.64392,-1.86284 c 1.05701,-1.13457 2.65213,-4.39707 3.54471,-7.25 1.62467,-5.19285 6.91283,-35.89776 8.12683,-47.18716 l 0.6452,-6 -2.24224,3.5 c -9.27624,14.47963 -19.13258,52.42225 -14.93238,57.48318 1.67247,2.01521 2.56522,1.91486 4.85788,-0.54602 z m 32.32923,-88.73392 c 24.99675,-29.95552 34.39518,-46.38391 47.88536,-83.70324 9.03466,-24.99352 14.38053,-37.78852 21.42123,-51.27036 3.03474,-5.81104 5.40578,-10.64927 5.26898,-10.75163 -0.13679,-0.10235 -7.22372,4.91415 -15.74872,11.14777 -27.10827,19.82203 -36.84732,30.25647 -46.38807,49.7003 -4.96931,10.12736 -10.52969,25.57628 -13.69768,38.05757 -1.13304,4.46399 -2.45236,8.51894 -2.93181,9.01099 -0.94137,0.96612 -0.98059,0.8196 -3.45192,-12.89464 -0.89199,-4.95 -2.43752,-12.15 -3.43451,-16 l -1.81269,-7 -0.60385,4.5 c -0.78988,5.8864 -2.46761,40.24656 -3.19821,65.5 -0.31824,11 -0.80293,21.35 -1.0771,23 l -0.49848,3 2.16463,-2.79676 c 1.19054,-1.53822 8.43682,-10.31322 16.10284,-19.5 z M 346.89464,354.46922 c 5.31645,-2.47484 15.52523,-9.38268 14.8557,-10.05222 -0.18902,-0.18901 -2.57267,0.35013 -5.297,1.19808 -6.48495,2.01846 -19.06423,1.32888 -26.2869,-1.44101 -22.71472,-8.7111 -43.77602,-31.53041 -50.62459,-54.8503 -1.74323,-5.93583 -1.99343,-6.24021 -6.42784,-7.81988 -6.80311,-2.42348 -8.81485,-2.79579 -11.48523,-2.12557 -4.82193,1.21023 -4.01767,3.50594 3.78235,10.79657 7.78493,7.27653 11.86344,13.02498 20.48492,28.87245 13.98654,25.70919 29.31695,37.78474 48.10395,37.89079 5.97026,0.0337 8.60032,-0.46988 12.89464,-2.46891 z m 9.25002,-10.4424 C 366.88802,340.69127 371,335.06678 371,323.70727 c 0,-11.30663 -8.70544,-31.77138 -20.5561,-48.32327 -9.67129,-13.50796 -27.3285,-34.35587 -32.27164,-38.1032 -8.80198,-6.67267 -14.05885,-2.74944 -16.61879,12.40269 -0.70219,4.15626 -0.70148,4.15745 3.65514,6.08459 4.5147,1.99707 9.79139,7.30036 9.79139,9.84076 0,2.50655 -2.63164,7.8089 -4.86198,9.79615 -2.95894,2.63643 -2.74175,3.1016 2.11198,4.5233 6.75694,1.97917 11.97655,5.48731 18.3335,12.32207 7.20945,7.75133 14.0913,19.60836 16.57095,28.55074 2.22013,8.00647 2.29203,10.21028 0.41625,12.75777 -1.41439,1.92087 -1.4676,1.92067 -5.09713,-0.0187 -8.53606,-4.56095 -27.34678,-27.88538 -34.39039,-42.64249 L 303.5,281.29547 300,282.57166 c -1.925,0.7019 -7.26875,1.31042 -11.875,1.35226 L 279.75,284 l 0.61447,3.07233 c 3.77423,18.87117 23.57567,42.80149 43.91053,53.06649 11.48027,5.79522 21.70795,7.04297 31.86966,3.888 z M 491,326.0433 c 8.60206,-8.26769 9.29832,-10.36586 1.47296,-4.43879 -3.95711,2.9972 -15.41458,15.97327 -12.9044,14.61479 1.06229,-0.5749 6.20644,-5.1541 11.43144,-10.176 z m -144,2.3727 c 0,-12.3318 -13.10521,-34.25133 -25.43241,-42.53779 -5.04196,-3.38925 -14.98178,-6.79735 -16.21831,-5.56082 -1.14548,1.14548 8.60286,19.55258 14.39582,27.18261 12.71095,16.74184 23.72373,27.56435 26.37903,25.92328 C 346.60586,333.12556 347,330.87228 347,328.416 Z M 298.13398,281.84171 C 300.26029,281.20465 302,280.36734 302,279.981 c 0,-0.91873 -8.85438,-1.96133 -16.75,-1.97231 -5.50705,-0.008 -6.25,0.22034 -6.25,1.91799 0,1.05967 0.7875,2.13247 1.75,2.38399 3.54789,0.92716 13.63213,0.65512 17.38398,-0.46896 z M 277.36163,279.5 c -0.38692,-1.0083 -1.93369,-1.48838 -4.71862,-1.46456 -4.09575,0.035 -4.11449,0.0517 -1.64301,1.46456 3.42657,1.95881 7.11329,1.95881 6.36163,0 z M 391,278.12244 c 0,-2.2521 -2.49428,-4.55303 -3.9562,-3.64951 -0.57409,0.35481 -1.0438,1.74355 -1.0438,3.08609 0,1.93705 0.51612,2.44098 2.5,2.44098 1.77899,0 2.5,-0.5415 2.5,-1.87756 z m -89,-1.45566 c 0,-0.73327 -0.43532,-3.77077 -0.96737,-6.75 -0.53206,-2.97923 -1.23463,-7.55428 -1.56128,-10.16678 l -0.5939,-4.75 h -5.07069 c -3.39156,0 -6.186,0.6893 -8.43873,2.08156 -1.85241,1.14486 -3.36803,2.2149 -3.36803,2.37788 0,0.16297 -0.68529,1.93644 -1.52287,3.94105 -1.19875,2.86901 -1.25195,3.72554 -0.25,4.0244 0.70008,0.20883 3.41037,0.93213 6.02287,1.60736 2.6125,0.67522 4.75,1.58556 4.75,2.02298 0,0.43742 -2.51513,0.0798 -5.58918,-0.79468 -6.10916,-1.7379 -7.36314,-1.16205 -7.39551,3.39613 -0.0143,2.01738 0.61439,2.19966 9.73469,2.82226 5.3625,0.36607 10.2,0.82254 10.75,1.01437 2.17228,0.75767 3.5,0.44413 3.5,-0.82653 z m 5.02349,0.0514 c 5.34444,-4.27347 7.56613,-11.29602 4.72651,-14.94003 -1.5929,-2.04413 -7.81655,-5.76953 -9.64674,-5.77443 -1.12575,-0.003 -1.27357,1.40281 -0.7619,7.24626 0.68324,7.80292 2.31893,14.76962 3.45564,14.7182 0.38665,-0.0175 1.38857,-0.58 2.22649,-1.25 z m -31.60528,-0.32519 c 1.0099,-0.38753 1.58179,-1.82683 1.58179,-3.98095 0,-4.20555 -2.97353,-5.28561 -8.35797,-3.03585 -3.77223,1.57614 -4.74109,4.12473 -2.44203,6.42379 1.27068,1.27068 6.56473,1.61125 9.21821,0.59301 z m 129.2233,-17.1688 c 7.73211,-11.62756 11.6746,-26.92608 11.78331,-45.72421 0.0664,-11.48715 -0.20018,-13.66914 -2.29096,-18.75 -1.30138,-3.1625 -2.67305,-5.75 -3.04816,-5.75 -0.3751,0 -2.12142,8.8875 -3.88071,19.75 -4.66716,28.81688 -7.68066,55.28592 -6.28726,55.22421 0.32025,-0.0142 1.99595,-2.15168 3.72378,-4.75 z m -30.4735,-4.03737 c -0.1826,-1.82223 -2.23979,-8.34723 -4.57154,-14.5 -2.33175,-6.15276 -5.08781,-14.02534 -6.12457,-17.49461 -1.62811,-5.44809 -1.9997,-5.99775 -2.72649,-4.03305 -1.93057,5.21884 -2.07863,17.70644 -0.28835,24.32027 2.08531,7.70372 8.40519,15.82507 11.92403,15.32292 1.75347,-0.25022 2.06165,-0.87378 1.78692,-3.61553 z m -9.28664,-56.02439 c 3.9897,-10.93204 9.00971,-19.73051 14.04443,-24.6154 2.24081,-2.17412 4.0742,-4.48321 4.0742,-5.13131 0,-1.53952 -5.2248,-5.48535 -11.5,-8.68492 -7.35073,-3.74796 -9.02934,-4.05862 -11.04405,-2.04392 -1.60503,1.60503 -1.70148,3.59215 -1.13021,23.28395 0.54895,18.92221 1.22781,26.80893 2.22203,25.81472 0.16157,-0.16157 1.66169,-4.04197 3.3336,-8.62312 z M 390.47177,184.75 c -0.77413,-4.67316 -2.1027,-7.75 -3.34644,-7.75 -0.96999,0 -3.12533,4.51509 -3.12533,6.54705 0,1.93986 3.60003,5.45295 5.5879,5.45295 1.31188,0 1.46552,-0.73875 0.88387,-4.25 z m 18.99086,-6 c -1.05633,-8.64995 -1.87341,-9.33008 -6.00673,-5 -2.51527,2.63501 -2.67377,2.67004 -3.79047,0.83775 -2.41231,-3.95815 -4.72669,-5.58746 -7.91543,-5.57244 -4.82853,0.0228 -6.05164,1.10903 -4.2097,3.73876 1.03207,1.47349 3.39765,2.52655 7.47963,3.32963 3.60638,0.70952 7.45687,2.30022 9.72512,4.01761 2.06522,1.56368 4.08832,2.85557 4.49577,2.87087 0.40745,0.0153 0.50726,-1.88468 0.22181,-4.22218 z" 
+                 stroke="#d4a574" fill="none" stroke-width="2"/>
+        </svg>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">LUXURY DIGITAL ATELIER</div>
+            <h1 class="hero-title">
+                <span class="hero-title-line">Exquisite</span>
+                <span class="hero-title-line">Digital Elegance</span>
+            </h1>
+            <p class="hero-description">
+                極上のデジタル体験を創造する<br>
+                ラグジュアリーブランドのためのデジタルアトリエ
+            </p>
+            <a href="#about" class="hero-cta">DISCOVER MORE</a>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <div class="section-label">PHILOSOPHY</div>
+                <h2 class="section-title">
+                    The Art of<br>
+                    <span>Digital Luxury</span>
+                </h2>
+                <p class="section-text">
+                    NEXIOは、ラグジュアリーブランドの本質を理解し、
+                    その価値を最大限に表現するデジタル体験を創造します。
+                </p>
+                <p class="section-text">
+                    私たちは単なるウェブサイトではなく、
+                    ブランドの物語を語る芸術作品を制作します。
+                </p>
+            </div>
+            <div class="about-image">
+                <div class="about-image-container">
+                    <div class="about-image-bg">
+                        <img src="NEXIOロゴ　-Photoroom.svg" alt="NEXIO" class="about-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="services-header">
+                <div class="section-label">OUR EXPERTISE</div>
+                <h2 class="section-title">Crafted Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3 class="service-title">Brand Identity</h3>
+                <p class="service-description">
+                        ブランドの核心を捉え、
+                        唯一無二のアイデンティティを構築
+                </p>
+            </div>
+            <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3 class="service-title">Digital Experience</h3>
+                <p class="service-description">
+                        感動を生み出す、
+                        洗練されたデジタル体験の設計
+                </p>
+            </div>
+            <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3 class="service-title">Art Direction</h3>
+                <p class="service-description">
+                        美の本質を追求した、
+                        芸術的なビジュアルディレクション
+                </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="contact-title">Let's Create Together</h2>
+        <p class="contact-subtitle">あなたのビジョンを、私たちと共に実現しましょう</p>
+        <a href="mailto:info@nexio.com" class="contact-button">GET IN TOUCH</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2024 NEXIO. CRAFTED WITH PASSION IN TOKYO</p>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('fade');
+            }, 1500);
+        });
+
+        // Ultra Light Cursor
+        const cursor = document.getElementById('cursor');
+        
+        if (cursor) {
+        document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 4 + 'px';
+                cursor.style.top = e.clientY - 4 + 'px';
+            });
+            
+            // Hide cursor when leaving window
+            document.addEventListener('mouseleave', () => {
+                cursor.style.opacity = '0';
+            });
+            
+            // Show cursor when entering window
+            document.addEventListener('mouseenter', () => {
+                cursor.style.opacity = '1';
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Reveal on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.about-content, .about-image, .service-card, .contact-title, .contact-subtitle, .contact-button').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-content');
+            const floatingElements = document.querySelectorAll('.floating-element');
+            
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+                parallax.style.opacity = 1 - scrolled / 800;
+            }
+            
+            floatingElements.forEach((el, index) => {
+                el.style.transform = `translateY(${scrolled * (0.2 * (index + 1))}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+
+        // Magnetic effect for CTA buttons
+        document.querySelectorAll('.hero-cta, .contact-button').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                button.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translate(0, 0)';
+            });
+        });
+    </script>
+</body>
+</html>
